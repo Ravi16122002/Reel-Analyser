@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights - ReelAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">R</div><div><p>ReelAI</p><span>Creator intelligence</span></div></div>
+        <nav><a href="/dashboard">Dashboard</a><a href="/analyze">Analysis</a><a class="active" href="/insights">Insights</a><a href="/history">History</a></nav>
+        <div class="account-panel"><span>Signed in as <strong>{{ current_user.user_id }}</strong></span><form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="logout-button" type="submit">Log out</button></form></div>
+    </aside>
+    <main class="main-content">
+        <section class="page-header"><div><p class="eyebrow">Strategic read</p><h1>Creator Insights</h1><p class="subtext">Turn your saved data into repeatable content, caption, hashtag, and growth decisions.</p></div></section>
+
+        {% if data %}
+        <section class="metric-grid">
+            <article class="metric-card highlight"><span>Best Topic</span><strong>{{ data.best }}</strong><small>Highest average views</small></article>
+            <article class="metric-card"><span>Growth Score</span><strong>{{ data.growth_score }}%</strong><small>Average prediction</small></article>
+            <article class="metric-card"><span>Caption Score</span><strong>{{ data.caption_score }}%</strong><small>Average quality</small></article>
+            <article class="metric-card"><span>Hashtag Score</span><strong>{{ data.hashtag_score }}%</strong><small>Average strength</small></article>
+        </section>
+
+        <section class="content-grid two-columns">
+            <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">Recommendations</p><h2>What to Do Next</h2></div></div>
+                <ul class="clean-list">{% for item in data.recommendations %}<li>{{ item }}</li>{% endfor %}</ul>
+            </article>
+            <article class="panel">
+                <div class="panel-heading"><div><p class="eyebrow">Over time</p><h2>Growth Trend</h2></div></div>
+                <div class="bar-list">
+                    {% for point in data.trend %}
+                    <div class="bar-row"><div class="bar-meta"><strong>{{ point.period }}</strong><span>{{ point.views|number }} views • {{ point.engagement }}% engagement</span></div><div class="bar-track"><span style="width: {{ point.bar }}%"></span></div></div>
+                    {% endfor %}
+                </div>
+            </article>
+            <article class="panel wide-panel">
+                <div class="panel-heading"><div><p class="eyebrow">Topic map</p><h2>Content Portfolio</h2></div></div>
+                <div class="bar-list">
+                    {% for topic in data.topics %}
+                    <div class="bar-row"><div class="bar-meta"><strong>{{ topic.topic }}</strong><span>{{ topic.total_views|number }} total views • {{ topic.reels }} reels</span></div><div class="bar-track"><span style="width: {{ topic.bar }}%"></span></div></div>
+                    {% endfor %}
+                </div>
+            </article>
+        </section>
+        {% else %}<section class="panel"><div class="empty-state">Add a few reels before asking for strategic insights.</div></section>{% endif %}
+    </main>
+</div>
+</body>
+</html>

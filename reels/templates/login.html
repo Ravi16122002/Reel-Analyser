@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in - ReelAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <a class="brand auth-brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">R</span><span><strong>ReelAI</strong><small>Creator intelligence</small></span></a>
+        <p class="eyebrow">Welcome back</p>
+        <h1>Log in to ReelAI</h1>
+        <p class="subtext">Continue to your private creator dashboard and reel analyses.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% endwith %}
+        <form method="POST" class="analysis-form auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="next" value="{{ next_url or '' }}">
+            <label>User ID<input name="user_id" autocomplete="username" required autofocus></label>
+            <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+            <button type="submit">Log in</button>
+        </form>
+        <p class="auth-switch">New to ReelAI? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - ReelAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">R</div><div><p>ReelAI</p><span>Creator intelligence</span></div></div>
+        <nav><a href="/dashboard">Dashboard</a><a href="/analyze">Analysis</a><a href="/insights">Insights</a><a class="active" href="/history">History</a></nav>
+        <div class="account-panel"><span>Signed in as <strong>{{ current_user.user_id }}</strong></span><form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="logout-button" type="submit">Log out</button></form></div>
+    </aside>
+    <main class="main-content">
+        <section class="page-header">
+            <div><p class="eyebrow">Saved records</p><h1>Analysis History</h1><p class="subtext">Review metrics, caption score, hashtag score, and growth prediction for every reel.</p></div>
+            <a class="primary-action" href="/analyze">Add Reel</a>
+        </section>
+        <section class="panel">
+            {% if reels %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>Date</th><th>Topic</th><th>Views</th><th>Engagement</th><th>Caption</th><th>Hashtags</th><th>Growth</th></tr></thead>
+                    <tbody>
+                    {% for reel in reels %}
+                        <tr>
+                            <td>#{{ reel.id }}</td><td>{{ reel.created_at|date }}</td><td><strong>{{ reel.topic }}</strong></td><td>{{ reel.views|number }}</td><td>{{ reel.score }}%</td><td>{{ reel.caption_score }}%</td><td>{{ reel.hashtag_score }}%</td><td><span class="status {{ 'success' if reel.viral else 'muted' }}">{{ reel.growth_level }}</span></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}<div class="empty-state">No history yet. Analyze a reel to start building your dataset.</div>{% endif %}
+        </section>
+    </main>
+</div>
+</body>
+</html>

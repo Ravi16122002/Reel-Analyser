@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account - ReelAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <a class="brand auth-brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">R</span><span><strong>ReelAI</strong><small>Creator intelligence</small></span></a>
+        <p class="eyebrow">Your creator workspace</p>
+        <h1>Create your account</h1>
+        <p class="subtext">Your analyses and insights are saved to your own private dashboard.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% endwith %}
+        <form method="POST" class="analysis-form auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label>User ID<input name="user_id" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]{3,30}" aria-describedby="user-id-help" required autofocus></label>
+            <small id="user-id-help" class="form-help">3-30 characters: letters, numbers, dots, underscores, or hyphens. User IDs are unique.</small>
+            <label>Password<input type="password" name="password" autocomplete="new-password" minlength="10" maxlength="128" aria-describedby="password-help" required></label>
+            <small id="password-help" class="form-help">At least 10 characters with an uppercase letter, lowercase letter, number, and symbol.</small>
+            <button type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    </main>
+</body>
+</html>
